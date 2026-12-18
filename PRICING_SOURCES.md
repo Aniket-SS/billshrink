@@ -85,19 +85,8 @@ All prices are **USD per 1M tokens**, taken from each provider's official pricin
 - Batch and prompt caching do **not** stack on Groq: all batch tokens are billed at the batch rate regardless of cache status — https://console.groq.com/docs/batch — checked 2026-12-18
 - Not included: Llama 3.3 70B and Llama 3.1 8B (the models page lists "Contact Sales" and no public price) and Qwen3.8-27B (preview model).
 
-<!-- ## Documented gaps
+## Documented gaps
 
 - **DeepSeek has no mid-tier model.** The page lists only two models, so DeepSeek has a flagship and a small entry.
 - **Groq has no mid-tier model with a public price.** The only priced open-weight models are GPT-OSS 120B and 20B.
 - The model-catalogue test records both gaps in `DOCUMENTED_GAPS`.
-
-## Verification log
-
-| Provider  | Page opened and compared | Date |
-| --------- | ------------------------ | ---- |
-| Anthropic |                          |      |
-| OpenAI    |                          |      |
-| Google    |                          |      |
-| Mistral   |                          |      |
-| DeepSeek  |                          |      |
-| Groq      |                          |      | -->

@@ -8,16 +8,36 @@
 
 ## Day 1 — 2026-12-16
 
-- **Hours worked:** 4
-- **Shipped today:** Initialised the Next.js (App Router) + TypeScript + Tailwind repository, chose the product name **BillShrink**, and added `.env.example` and the initial `README.md` stub.
-- **Learned:** Locking in strict TypeScript (`strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`) and the product name upfront keeps downstream schema and copy decisions consistent.
-- **Stuck on:** Nothing blocking; kept scope tight to foundation and stack selection.
-- **Tomorrow:** Wire up Prettier, ESLint, Vitest, Zod, and GitHub Actions CI.
+**Hours worked:** 4
+
+**Shipped today:** Initialised the Next.js (App Router) + TypeScript + Tailwind repository, chose the product name **BillShrink**, and added `.env.example` and the initial `README.md` stub.
+
+**Learned:** Locking in strict TypeScript (`strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`) and the product name upfront keeps downstream schema and copy decisions consistent.
+
+**Stuck on:** Nothing blocking; kept scope tight to foundation and stack selection.
+
+**Tomorrow:** Wire up Prettier, ESLint, Vitest, Zod, and GitHub Actions CI.
 
 ## Day 2 — 2026-12-17
 
-- **Hours worked:** 3
-- **Shipped today:** Configured Prettier + ESLint integration, added Vitest with a Zod smoke test (`src/lib/smoke.test.ts`), added `lint`, `typecheck`, `test`, and `format:check` scripts, and set up `.github/workflows/ci.yml` running on every push to `main`.
-- **Learned:** Next.js 16 route types (`LayoutProps`) aren't present on a fresh CI runner until `next typegen` runs before `tsc --noEmit`.
-- **Stuck on:** First CI run (`7e1d1b0`) failed type-checking on `LayoutProps`; fixed by updating `typecheck` to `next typegen && tsc --noEmit` (`205fc00`), bringing CI green.
-- **Tomorrow:** Build the Zod model catalogue schema, verify official pricing across all six providers, write catalogue tests, and start `BUILD_LOG.md` and `MODEL_TIERS.md`.
+**Hours worked:** 3
+
+**Shipped today:** Configured Prettier + ESLint integration, added Vitest with a Zod smoke test (`src/lib/smoke.test.ts`), added `lint`, `typecheck`, `test`, and `format:check` scripts, and set up `.github/workflows/ci.yml` running on every push to `main`.
+
+**Learned:** Next.js 16 route types (`LayoutProps`) aren't present on a fresh CI runner until `next typegen` runs before `tsc --noEmit`.
+
+**Stuck on:** First CI run (`7e1d1b0`) failed type-checking on `LayoutProps`; fixed by updating `typecheck` to `next typegen && tsc --noEmit` (`205fc00`), bringing CI green.
+
+**Tomorrow:** Build the Zod model catalogue schema, verify official pricing across all six providers, write catalogue tests, and start `BUILD_LOG.md` and `MODEL_TIERS.md`.
+
+## Day 3 — 2026-12-18
+
+**Hours worked:** 8
+
+**Shipped today:** Built the Zod model catalogue (`src/lib/catalog/schema.ts`, `src/data/models.ts` with 16 models across 6 providers, `PRICING_SOURCES.md`), populated benchmark-backed quality tiers across all 6 task types (`src/lib/catalog/tiers.ts`, `MODEL_TIERS.md`), implemented the modular deterministic cost engine (`pricing.ts`, `optimize.ts`, `report.ts`), and added 15 passing Vitest tests (8 on the cost engine, including the no-double-count proof) documented in `TESTS.md`.
+
+**Learned:** Provider pricing and quality don't map cleanly to size labels—Groq forbids stacking prompt caching with batch pricing (captured via optional `batch.cacheReadPerM`), and newer small models (`deepseek-flash`, `mistral-5-flash`) outscore older flagships on live benchmarks. Splitting the engine into pure pricing helpers, a single-line lever optimizer, and a report aggregator made every invariant much cleaner to test.
+
+**Stuck on:** DeepSeek and Groq don't publish a priced mid-tier model (resolved by documenting the gap in `models.test.ts` and `PRICING_SOURCES.md`), and I accidentally pushed `optimize.ts`/`report.ts` before `pricing.ts` (fixed cleanly via `git reset --soft HEAD~1` and `--force-with-lease`).
+
+**Tomorrow:** Build the persisted multi-line workload input form (`localStorage`), landing shell, and Results page v1 (headline numbers, per-line breakdown, top-3 comparison table, lever chart, and conditional CTAs), plus run customer interviews.

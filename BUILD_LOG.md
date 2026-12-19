@@ -8,7 +8,7 @@
 
 ## Day 1 — 2026-12-16
 
-**Hours worked:** 4
+**Hours worked:** 5
 
 **Shipped today:** Initialised the Next.js (App Router) + TypeScript + Tailwind repository, chose the product name **BillShrink**, and added `.env.example` and the initial `README.md` stub.
 
@@ -20,7 +20,7 @@
 
 ## Day 2 — 2026-12-17
 
-**Hours worked:** 3
+**Hours worked:** 4
 
 **Shipped today:** Configured Prettier + ESLint integration, added Vitest with a Zod smoke test (`src/lib/smoke.test.ts`), added `lint`, `typecheck`, `test`, and `format:check` scripts, and set up `.github/workflows/ci.yml` running on every push to `main`.
 
@@ -41,3 +41,15 @@
 **Stuck on:** DeepSeek and Groq don't publish a priced mid-tier model (resolved by documenting the gap in `models.test.ts` and `PRICING_SOURCES.md`), and I accidentally pushed `optimize.ts`/`report.ts` before `pricing.ts` (fixed cleanly via `git reset --soft HEAD~1` and `--force-with-lease`).
 
 **Tomorrow:** Build the persisted multi-line workload input form (`localStorage`), landing shell, and Results page v1 (headline numbers, per-line breakdown, top-3 comparison table, lever chart, and conditional CTAs), plus run customer interviews.
+
+## Day 4 — 2026-12-19
+
+**Hours worked:** 3
+
+**Shipped today:** Built the Zod-validated `localStorage` workload store (`src/lib/storage/workload.ts`), the multi-line workload input form (`WorkloadLineCard.tsx`, `WorkloadForm.tsx`), the BillShrink landing shell and metadata (`page.tsx`, `layout.tsx`), and the full Results Page v1 (`ResultsView.tsx`, `LeverBreakdownChart.tsx`, `LineResultCard.tsx`, `ReportCallout.tsx`) with headline KPIs, sequential lever bar chart, per-line Top-3 model comparisons, and conditional Meterline (> $1,000/mo) and already-efficient (< $50/mo) callouts.
+
+**Learned:** Using React 19's `useSyncExternalStore` with a cached snapshot for `localStorage` persistence avoids SSR hydration mismatches and Next.js 16's `set-state-in-effect` lint warnings. Building the lever chart with semantic HTML/Tailwind instead of a heavy charting bundle keeps client JS tiny for mobile Lighthouse scores.
+
+**Stuck on:** Nothing major—kept commits split cleanly across persistence, form UI, results components, and page wiring so every step built cleanly on its own.
+
+**Tomorrow:** Build the Plain-English AI intake endpoint (`/api/intake`) with Zod validation, IP rate limiting, a hard daily spend cap (< $5/day), graceful fallback to the manual form, and 2+ LLM output validation tests, then wire up Postgres storage and Resend email lead capture.

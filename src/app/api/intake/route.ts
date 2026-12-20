@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
-import { checkIntakeGuard, recordIntakeSpend } from "@/lib/intake/guard";
+import { consumeDailyLlmQuotaDb, hitRateLimitDb } from "@/lib/db/limits";
+import { hasDatabase } from "@/lib/db/neon";
+import {
+  checkIntakeGuard,
+  MAX_REQUESTS_PER_IP_PER_HOUR,
+  recordIntakeSpend,
+} from "@/lib/intake/guard";
 import { buildIntakeSystemPrompt } from "@/lib/intake/prompt";
 import { IntakeRequestSchema, parseIntakePayload } from "@/lib/intake/schema";
 
@@ -43,12 +49,42 @@ export async function POST(request: Request) {
     );
   }
 
-  const decision = checkIntakeGuard(getClientIp(request));
-  if (!decision.allowed) {
-    return NextResponse.json(
-      { ok: false, fallback: true, message: decision.message },
-      { status: decision.status },
-    );
+  const ip = getClientIp(request);
+
+  if (hasDatabase()) {
+    const withinIpLimit = await hitRateLimitDb(`intake:${ip}`, 3600, MAX_REQUESTS_PER_IP_PER_HOUR);
+    if (!withinIpLimit) {
+      return NextResponse.json(
+        {
+          ok: false,
+          fallback: true,
+          message:
+            "Too many AI intake requests from your network. Please wait a bit or use the manual form below.",
+        },
+        { status: 429 },
+      );
+    }
+
+    const withinDailyCap = await consumeDailyLlmQuotaDb();
+    if (!withinDailyCap) {
+      return NextResponse.json(
+        {
+          ok: false,
+          fallback: true,
+          message:
+            "Daily AI intake limit reached to keep the tool free. Please enter your workload manually below.",
+        },
+        { status: 429 },
+      );
+    }
+  } else {
+    const decision = checkIntakeGuard(ip);
+    if (!decision.allowed) {
+      return NextResponse.json(
+        { ok: false, fallback: true, message: decision.message },
+        { status: decision.status },
+      );
+    }
   }
 
   const apiUrl = process.env.LLM_API_URL || DEFAULT_API_URL;
@@ -74,7 +110,9 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
-    recordIntakeSpend();
+    if (!hasDatabase()) {
+      recordIntakeSpend();
+    }
 
     if (!response.ok) {
       return NextResponse.json(

@@ -14,6 +14,7 @@ import { saveWorkloadLines } from "@/lib/storage/workload";
 
 export function OptimizerWorkspace() {
   const [report, setReport] = useState<OptimizationReport | null>(null);
+  const [calculatedLines, setCalculatedLines] = useState<WorkloadLine[]>([]);
   const [inferredSummary, setInferredSummary] = useState<
     Array<{ label: string; fields: string[] }>
   >([]);
@@ -28,9 +29,11 @@ export function OptimizerWorkspace() {
     );
     // Require user review before running any cost calculation.
     setReport(null);
+    setCalculatedLines([]);
   };
 
   const handleCalculate = (lines: WorkloadLine[]) => {
+    setCalculatedLines(lines);
     setReport(calculateOptimizationReport(lines));
   };
 
@@ -58,7 +61,7 @@ export function OptimizerWorkspace() {
       )}
 
       <WorkloadForm onCalculate={handleCalculate} />
-      {report && <ResultsView report={report} />}
+      {report && <ResultsView report={report} lines={calculatedLines} />}
     </div>
   );
 }

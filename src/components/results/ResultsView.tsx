@@ -1,10 +1,13 @@
 import { LeverBreakdownChart } from "@/components/results/LeverBreakdownChart";
 import { LineResultCard } from "@/components/results/LineResultCard";
 import { ReportCallout } from "@/components/results/ReportCallout";
-import type { OptimizationReport } from "@/lib/engine/types";
+import { SaveReportForm } from "@/components/results/SaveReportForm";
+import type { OptimizationReport, WorkloadLine } from "@/lib/engine/types";
 
 interface ResultsViewProps {
   report: OptimizationReport;
+  /** Pass lines on the interactive calculator page; omit on public /r/[id] pages. */
+  lines?: WorkloadLine[];
 }
 
 function formatUsd(amount: number): string {
@@ -15,7 +18,7 @@ function formatUsd(amount: number): string {
   }).format(amount);
 }
 
-export function ResultsView({ report }: ResultsViewProps) {
+export function ResultsView({ report, lines }: ResultsViewProps) {
   const pctSaved =
     report.currentMonthlyUsd > 0
       ? Math.round((report.totalMonthlySavingsUsd / report.currentMonthlyUsd) * 100)
@@ -30,7 +33,6 @@ export function ResultsView({ report }: ResultsViewProps) {
         </span>
       </div>
 
-      {/* Headline KPI strip */}
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
           <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">
@@ -68,6 +70,8 @@ export function ResultsView({ report }: ResultsViewProps) {
       </div>
 
       <ReportCallout report={report} />
+
+      {lines && lines.length > 0 && <SaveReportForm lines={lines} report={report} />}
 
       <LeverBreakdownChart levers={report.leverTotals} leverOrder={report.leverOrder} />
 

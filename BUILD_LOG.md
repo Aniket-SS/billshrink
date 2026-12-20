@@ -32,7 +32,7 @@
 
 ## Day 3 — 2026-12-18
 
-**Hours worked:** 8
+**Hours worked:** 7
 
 **Shipped today:** Built the Zod model catalogue (`src/lib/catalog/schema.ts`, `src/data/models.ts` with 16 models across 6 providers, `PRICING_SOURCES.md`), populated benchmark-backed quality tiers across all 6 task types (`src/lib/catalog/tiers.ts`, `MODEL_TIERS.md`), implemented the modular deterministic cost engine (`pricing.ts`, `optimize.ts`, `report.ts`), and added 15 passing Vitest tests (8 on the cost engine, including the no-double-count proof) documented in `TESTS.md`.
 
@@ -53,3 +53,15 @@
 **Stuck on:** Nothing major—kept commits split cleanly across persistence, form UI, results components, and page wiring so every step built cleanly on its own.
 
 **Tomorrow:** Build the Plain-English AI intake endpoint (`/api/intake`) with Zod validation, IP rate limiting, a hard daily spend cap (< $5/day), graceful fallback to the manual form, and 2+ LLM output validation tests, then wire up Postgres storage and Resend email lead capture.
+
+## Day 5 — 2026-12-20
+
+**Hours worked:** 10
+
+**Shipped today:** Built the Plain-English AI intake pipeline (`POST /api/intake`, `PlainEnglishIntake.tsx`, Zod schema validation, inferred-field review banner, graceful fallback, 3 LLM/guard tests bringing total to 18 passing tests, and `PROMPTS.md`). Connected **Neon Serverless Postgres** (`db/schema.sql`, `reports`, `leads`, `rate_limits`, `llm_daily_usage`) and **Resend** transactional emails via `POST /api/reports` (with server-side report recomputation, honeypot, and PII isolation) plus `SaveReportForm.tsx`. Built the public shareable report route (`/r/[id]`) with PII stripped and a dynamic `1200×630` Open Graph / Twitter card image (`/r/[id]/opengraph-image.tsx`).
+
+**Learned:** Next.js 16 `cacheComponents` (Partial Prerendering) forbids legacy `dynamic` and `runtime` route exports and requires wrapping dynamic `params` + DB reads inside `<Suspense>` so the outer shell prerenders statically (`◐ /r/[id]`). Also learned that `next/og` (Satori) crashes with `ERR_EMPTY_RESPONSE` if any `<div>` has multiple JSX child nodes without explicit `display: "flex"`, and that HTML5 `<input type="number">` validates against `min + k * step` (so `min={1}` with `step={100}` rejected `400`).
+
+**Stuck on:** Hit three real bugs during local QA and builds—numeric input `step` rejecting round values (`5000`/`400`/`100`), Next.js 16 `cacheComponents` prerender errors on `/r/[id]`, and Satori crashing on `opengraph-image.tsx`—plus a quick Prettier CI failure after the last-minute OG fix. Resolved all four and verified end-to-end with Neon, Resend, and green CI.
+
+**Tomorrow:** Deploy BillShrink to Vercel, run mobile Lighthouse audits (Performance ≥ 85, Accessibility ≥ 90, Best Practices ≥ 90), complete all remaining engineering and entrepreneurial Markdown files (`ARCHITECTURE.md`, `RETRO.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `CUSTOMER_CONVERSATIONS.md`, `LANDING_COPY.md`, `METRICS.md`, `README.md` with screenshots and demo video), and wrap up Day 6.

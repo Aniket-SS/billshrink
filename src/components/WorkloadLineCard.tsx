@@ -36,6 +36,9 @@ interface WorkloadLineCardProps {
   onRemove: () => void;
 }
 
+const INPUT_CLASS =
+  "w-full rounded-lg border border-zinc-700/80 bg-zinc-950/90 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 focus:outline-none";
+
 export function WorkloadLineCard({
   line,
   index,
@@ -64,14 +67,14 @@ export function WorkloadLineCard({
   const idPrefix = `line-${line.id}`;
 
   return (
-    <fieldset className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+    <fieldset className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-5 shadow-lg shadow-black/20">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <legend className="text-sm font-semibold text-slate-900">Workload #{index + 1}</legend>
+        <legend className="text-sm font-semibold text-white">Workload #{index + 1}</legend>
         {canRemove && (
           <button
             type="button"
             onClick={onRemove}
-            className="text-xs font-medium text-rose-700 hover:text-rose-900 hover:underline"
+            className="text-xs font-medium text-rose-400 hover:text-rose-300 hover:underline"
           >
             Remove
           </button>
@@ -82,7 +85,7 @@ export function WorkloadLineCard({
         <div className="sm:col-span-2 lg:col-span-1">
           <label
             htmlFor={`${idPrefix}-label`}
-            className="mb-1 block text-xs font-medium text-slate-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Workload name
           </label>
@@ -93,14 +96,14 @@ export function WorkloadLineCard({
             maxLength={120}
             onChange={(e) => onChange({ ...line, label: e.target.value })}
             placeholder="e.g. Support chatbot"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className={INPUT_CLASS}
           />
         </div>
 
         <div>
           <label
             htmlFor={`${idPrefix}-provider`}
-            className="mb-1 block text-xs font-medium text-slate-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Current provider
           </label>
@@ -108,7 +111,7 @@ export function WorkloadLineCard({
             id={`${idPrefix}-provider`}
             value={line.provider}
             onChange={(e) => handleProviderChange(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className={INPUT_CLASS}
           >
             {PROVIDERS.map((p) => (
               <option key={p} value={p}>
@@ -121,7 +124,7 @@ export function WorkloadLineCard({
         <div>
           <label
             htmlFor={`${idPrefix}-model`}
-            className="mb-1 block text-xs font-medium text-slate-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Current model
           </label>
@@ -129,7 +132,7 @@ export function WorkloadLineCard({
             id={`${idPrefix}-model`}
             value={line.modelId}
             onChange={(e) => onChange({ ...line, modelId: e.target.value })}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className={INPUT_CLASS}
           >
             {providerModels.map((m) => (
               <option key={m.id} value={m.id}>
@@ -142,7 +145,7 @@ export function WorkloadLineCard({
         <div>
           <label
             htmlFor={`${idPrefix}-requests`}
-            className="mb-1 block text-xs font-medium text-slate-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Requests / month
           </label>
@@ -158,14 +161,14 @@ export function WorkloadLineCard({
                 requestsPerMonth: parsePositiveInt(e.target.value, 1),
               })
             }
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className={`${INPUT_CLASS} font-mono tabular-nums`}
           />
         </div>
 
         <div>
           <label
             htmlFor={`${idPrefix}-input-tokens`}
-            className="mb-1 block text-xs font-medium text-slate-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Avg input tokens / req
           </label>
@@ -181,14 +184,14 @@ export function WorkloadLineCard({
                 avgInputTokens: parsePositiveInt(e.target.value, 1),
               })
             }
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className={`${INPUT_CLASS} font-mono tabular-nums`}
           />
         </div>
 
         <div>
           <label
             htmlFor={`${idPrefix}-output-tokens`}
-            className="mb-1 block text-xs font-medium text-slate-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Avg output tokens / req
           </label>
@@ -204,14 +207,14 @@ export function WorkloadLineCard({
                 avgOutputTokens: parsePositiveInt(e.target.value, 1),
               })
             }
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className={`${INPUT_CLASS} font-mono tabular-nums`}
           />
         </div>
 
         <div>
           <label
             htmlFor={`${idPrefix}-task`}
-            className="mb-1 block text-xs font-medium text-slate-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Task type
           </label>
@@ -219,7 +222,7 @@ export function WorkloadLineCard({
             id={`${idPrefix}-task`}
             value={line.taskType}
             onChange={(e) => onChange({ ...line, taskType: e.target.value as TaskType })}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className={INPUT_CLASS}
           >
             {(Object.keys(TASK_LABELS) as TaskType[]).map((t) => (
               <option key={t} value={t}>
@@ -232,7 +235,7 @@ export function WorkloadLineCard({
         <div className="sm:col-span-2">
           <label
             htmlFor={`${idPrefix}-quality`}
-            className="mb-1 block text-xs font-medium text-slate-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Quality requirement
           </label>
@@ -245,7 +248,7 @@ export function WorkloadLineCard({
                 qualityRequirement: e.target.value as QualityRequirement,
               })
             }
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className={INPUT_CLASS}
           >
             {(Object.keys(QUALITY_LABELS) as QualityRequirement[]).map((q) => (
               <option key={q} value={q}>
@@ -256,13 +259,13 @@ export function WorkloadLineCard({
         </div>
       </div>
 
-      <div className="mt-5 grid gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2">
+      <div className="mt-5 grid gap-5 border-t border-zinc-800/80 pt-4 sm:grid-cols-2">
         <div>
-          <div className="mb-1 flex items-center justify-between text-xs">
-            <label htmlFor={`${idPrefix}-prefix`} className="font-medium text-slate-700">
+          <div className="mb-1.5 flex items-center justify-between text-xs">
+            <label htmlFor={`${idPrefix}-prefix`} className="font-medium text-zinc-300">
               Repeated prompt prefix (caching)
             </label>
-            <span className="font-mono font-semibold text-slate-900">
+            <span className="font-mono font-semibold text-emerald-400 tabular-nums">
               {Math.round(line.repeatedPrefixShare * 100)}%
             </span>
           </div>
@@ -279,16 +282,16 @@ export function WorkloadLineCard({
                 repeatedPrefixShare: Number(e.target.value) / 100,
               })
             }
-            className="w-full accent-emerald-700"
+            className="w-full accent-emerald-400"
           />
         </div>
 
         <div>
-          <div className="mb-1 flex items-center justify-between text-xs">
-            <label htmlFor={`${idPrefix}-batch`} className="font-medium text-slate-700">
+          <div className="mb-1.5 flex items-center justify-between text-xs">
+            <label htmlFor={`${idPrefix}-batch`} className="font-medium text-zinc-300">
               Can wait up to 24h (batch pricing)
             </label>
-            <span className="font-mono font-semibold text-slate-900">
+            <span className="font-mono font-semibold text-emerald-400 tabular-nums">
               {Math.round(line.batchEligibleShare * 100)}%
             </span>
           </div>
@@ -305,7 +308,7 @@ export function WorkloadLineCard({
                 batchEligibleShare: Number(e.target.value) / 100,
               })
             }
-            className="w-full accent-emerald-700"
+            className="w-full accent-emerald-400"
           />
         </div>
       </div>

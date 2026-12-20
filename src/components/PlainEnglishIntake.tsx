@@ -49,26 +49,28 @@ export function PlainEnglishIntake({ onExtracted }: PlainEnglishIntakeProps) {
   };
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+    <section className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-6 shadow-lg shadow-black/20">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold text-slate-950">
-            Describe your workload in plain English (optional)
+          <h2 className="text-base font-semibold text-white">
+            Describe your workload in plain English{" "}
+            <span className="font-normal text-zinc-400">(optional)</span>
           </h2>
-          <p className="mt-0.5 text-xs text-slate-600">
-            AI only fills the form—you review every inferred field before any cost is calculated.
+          <p className="mt-1 text-xs text-zinc-400">
+            AI only pre-fills the form—you review every inferred field before any cost is
+            calculated.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setDescription(SAMPLE_PROMPT)}
-          className="text-xs font-medium text-emerald-700 hover:text-emerald-900 hover:underline"
+          className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20"
         >
           Try sample description
         </button>
       </div>
 
-      <form onSubmit={handleExtract} className="mt-3 space-y-3">
+      <form onSubmit={handleExtract} className="mt-4 space-y-3">
         <div>
           <label htmlFor="plain-english-input" className="sr-only">
             Describe your LLM workload
@@ -80,11 +82,11 @@ export function PlainEnglishIntake({ onExtracted }: PlainEnglishIntakeProps) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder={SAMPLE_PROMPT}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className="w-full rounded-xl border border-zinc-700/80 bg-zinc-950/90 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 focus:outline-none"
           />
-          <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
+          <div className="mt-1.5 flex items-center justify-between text-xs text-zinc-400">
             <span>All cost math stays 100% deterministic.</span>
-            <span className="font-mono tabular-nums">
+            <span className="font-mono text-zinc-400 tabular-nums">
               {description.length} / {MAX_INTAKE_CHARS}
             </span>
           </div>
@@ -93,7 +95,7 @@ export function PlainEnglishIntake({ onExtracted }: PlainEnglishIntakeProps) {
         {error && (
           <p
             role="alert"
-            className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"
+            className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200"
           >
             {error}
           </p>
@@ -102,7 +104,7 @@ export function PlainEnglishIntake({ onExtracted }: PlainEnglishIntakeProps) {
         <button
           type="submit"
           disabled={loading || description.trim().length < 10}
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-lg border border-zinc-700 bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           {loading ? "Extracting workload..." : "Fill form with AI"}
         </button>

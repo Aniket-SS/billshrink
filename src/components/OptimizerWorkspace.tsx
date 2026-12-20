@@ -27,7 +27,6 @@ export function OptimizerWorkspace() {
         fields: item.inferredFields,
       })),
     );
-    // Require user review before running any cost calculation.
     setReport(null);
     setCalculatedLines([]);
   };
@@ -44,13 +43,15 @@ export function OptimizerWorkspace() {
       {inferredSummary.length > 0 && (
         <aside
           aria-live="polite"
-          className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-950"
+          className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-100"
         >
-          <p className="font-semibold">Review extracted fields before calculating</p>
-          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-indigo-900">
+          <p className="font-semibold text-emerald-300">
+            Review extracted fields before calculating
+          </p>
+          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-zinc-200">
             {inferredSummary.map((item) => (
               <li key={item.label}>
-                <strong>{item.label}:</strong>{" "}
+                <strong className="text-white">{item.label}:</strong>{" "}
                 {item.fields.length > 0
                   ? `inferred ${item.fields.join(", ")}`
                   : "all fields explicitly stated"}

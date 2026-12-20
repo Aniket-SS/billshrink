@@ -49,13 +49,16 @@ export function WorkloadForm({ onCalculate }: WorkloadFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold text-slate-900">
-          Your LLM Workload ({lines.length} {lines.length === 1 ? "line" : "lines"})
+        <h2 className="text-lg font-semibold text-white">
+          Your LLM Workload{" "}
+          <span className="text-sm font-normal text-zinc-400">
+            ({lines.length} {lines.length === 1 ? "line" : "lines"})
+          </span>
         </h2>
         <button
           type="button"
           onClick={resetExample}
-          className="text-xs font-medium text-slate-600 hover:text-slate-900 hover:underline"
+          className="text-xs font-medium text-zinc-400 hover:text-zinc-200 hover:underline"
         >
           Reset to sample workload
         </button>
@@ -78,14 +81,14 @@ export function WorkloadForm({ onCalculate }: WorkloadFormProps) {
         <button
           type="button"
           onClick={addLine}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
+          className="rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm font-medium text-zinc-100 hover:border-zinc-600 hover:bg-zinc-800"
         >
           + Add workload line
         </button>
 
         <button
           type="submit"
-          className="rounded-lg bg-emerald-700 px-6 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-800"
+          className="rounded-lg bg-emerald-400 px-6 py-2.5 text-sm font-semibold text-zinc-950 shadow-[0_0_24px_rgba(52,211,153,0.25)] hover:bg-emerald-300"
         >
           Calculate my savings
         </button>

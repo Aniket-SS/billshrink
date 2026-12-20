@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
   title: "BillShrink — Cut Your LLM API Bill Without Losing Quality",
   description:
     "Compare 16 models across 6 providers with real caching, batch, and routing math. No login required.",

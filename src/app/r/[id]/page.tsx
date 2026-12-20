@@ -76,29 +76,29 @@ async function ReportContent({ params }: PageProps) {
 
   return (
     <>
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-5 shadow-lg shadow-black/20">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-xl font-bold tracking-tight text-slate-950">
+          <h1 className="text-xl font-bold tracking-tight text-white">
             Shared LLM Cost Optimization Report
           </h1>
-          <span className="text-xs text-slate-500">Generated {formattedDate} · PII stripped</span>
+          <span className="text-xs text-zinc-400">Generated {formattedDate} · PII stripped</span>
         </div>
 
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[480px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 text-slate-500">
+              <tr className="border-b border-zinc-800 text-zinc-400">
                 <th className="py-2 pr-3 font-medium">Workload</th>
                 <th className="px-3 py-2 font-medium">Current Model</th>
                 <th className="px-3 py-2 text-right font-medium">Requests / mo</th>
                 <th className="py-2 pl-3 text-right font-medium">Avg In / Out Tokens</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-800">
+            <tbody className="divide-y divide-zinc-800/70 text-zinc-200">
               {record.lines.map((line) => (
                 <tr key={line.id}>
-                  <td className="py-2 pr-3 font-medium text-slate-900">{line.label}</td>
-                  <td className="px-3 py-2 font-mono">{line.modelId}</td>
+                  <td className="py-2 pr-3 font-medium text-white">{line.label}</td>
+                  <td className="px-3 py-2 font-mono text-zinc-300">{line.modelId}</td>
                   <td className="px-3 py-2 text-right font-mono tabular-nums">
                     {line.requestsPerMonth.toLocaleString()}
                   </td>
@@ -112,7 +112,6 @@ async function ReportContent({ params }: PageProps) {
         </div>
       </div>
 
-      {/* Omit `lines` prop so the lead-capture email form stays hidden on public URLs */}
       <ResultsView report={record.report} />
     </>
   );
@@ -120,7 +119,7 @@ async function ReportContent({ params }: PageProps) {
 
 function ReportFallback() {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 text-sm text-zinc-400">
       Loading shared cost report…
     </div>
   );
@@ -128,15 +127,21 @@ function ReportFallback() {
 
 export default function PublicReportPage({ params }: PageProps) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-[#070b10] bg-[radial-gradient(ellipse_80%_40%_at_50%_-10%,rgba(16,185,129,0.14),transparent)] text-zinc-100">
+      <header className="sticky top-0 z-20 border-b border-zinc-800/80 bg-[#070b10]/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link href="/" className="text-lg font-bold tracking-tight text-slate-900">
-            Bill<span className="text-emerald-700">Shrink</span>
+          <Link href="/" className="flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)]"
+            />
+            <span className="text-lg font-bold tracking-tight text-white">
+              Bill<span className="text-emerald-400">Shrink</span>
+            </span>
           </Link>
           <Link
             href="/"
-            className="rounded-lg bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
+            className="rounded-lg bg-emerald-400 px-3.5 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-300"
           >
             Analyze your own stack →
           </Link>
@@ -148,17 +153,17 @@ export default function PublicReportPage({ params }: PageProps) {
           <ReportContent params={params} />
         </Suspense>
 
-        <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center">
-          <h2 className="text-lg font-bold text-emerald-950">
+        <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center">
+          <h2 className="text-lg font-bold text-white">
             How much is your team overpaying for LLM tokens?
           </h2>
-          <p className="mt-1 text-sm text-emerald-900">
+          <p className="mt-1 text-sm text-zinc-300">
             Run your own workload in 30 seconds across 16 models and 6 providers—no login required.
           </p>
           <div className="mt-4">
             <Link
               href="/"
-              className="inline-block rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+              className="inline-block rounded-lg bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-300"
             >
               Calculate my LLM savings →
             </Link>

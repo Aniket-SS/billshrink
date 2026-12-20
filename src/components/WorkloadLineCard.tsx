@@ -150,7 +150,7 @@ export function WorkloadLineCard({
             id={`${idPrefix}-requests`}
             type="number"
             min={1}
-            step={1000}
+            step={1}
             value={line.requestsPerMonth}
             onChange={(e) =>
               onChange({
@@ -173,7 +173,7 @@ export function WorkloadLineCard({
             id={`${idPrefix}-input-tokens`}
             type="number"
             min={1}
-            step={100}
+            step={1}
             value={line.avgInputTokens}
             onChange={(e) =>
               onChange({
@@ -196,7 +196,7 @@ export function WorkloadLineCard({
             id={`${idPrefix}-output-tokens`}
             type="number"
             min={1}
-            step={50}
+            step={1}
             value={line.avgOutputTokens}
             onChange={(e) =>
               onChange({

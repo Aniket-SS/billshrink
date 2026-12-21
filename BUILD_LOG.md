@@ -65,3 +65,13 @@
 **Stuck on:** Hit three real bugs during local QA and builds—numeric input `step` rejecting round values (`5000`/`400`/`100`), Next.js 16 `cacheComponents` prerender errors on `/r/[id]`, and Satori crashing on `opengraph-image.tsx`—plus a quick Prettier CI failure after the last-minute OG fix. Resolved all four and verified end-to-end with Neon, Resend, and green CI.
 
 **Tomorrow:** Deploy BillShrink to Vercel, run mobile Lighthouse audits (Performance ≥ 85, Accessibility ≥ 90, Best Practices ≥ 90), complete all remaining engineering and entrepreneurial Markdown files (`ARCHITECTURE.md`, `RETRO.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `CUSTOMER_CONVERSATIONS.md`, `LANDING_COPY.md`, `METRICS.md`, `README.md` with screenshots and demo video), and wrap up Day 6.
+
+## Day 6 — 2026-12-21
+
+**What I built / completed:** Deployed BillShrink to Vercel with production environment variables (`DATABASE_URL`, LLM API keys, Resend, and `NEXT_PUBLIC_APP_URL`), verified Mobile Lighthouse scores above all required benchmarks (Performance >= 85, Accessibility >= 90, Best Practices >= 90), and redesigned the entire UI into a clean Light/Dark editorial layout (`ThemeToggle`, `SiteHeader`, Tailwind v4 `@custom-variant dark`, and restored pointer cursors on interactive controls). Completed all remaining engineering and entrepreneurial documentation: `ARCHITECTURE.md`, `RETRO.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`, and `README.md`.
+
+**What broke / surprised me:** Vercel rejected `NEXT_PUBLIC_APP_URL` when initially entered as a Secret instead of a Config variable, and the `billshrink.vercel.app` subdomain was already claimed by another project—fixed by re-adding `NEXT_PUBLIC_APP_URL` as Config pointing to my own Vercel deployment URL. Also noticed that Tailwind CSS v4 removes `cursor: pointer` from `<button>` elements by default; fixed globally via `@layer base` in `globals.css`.
+
+**Decisions made:** Replaced the initial dark-only neon/gradient styling with a neutral Light + Dark theme (high-contrast paper-light and charcoal-dark surfaces, reserving emerald strictly for savings figures) using React 19 `useSyncExternalStore` + a tiny `<head>` init script to prevent theme flash and avoid ESLint `set-state-in-effect` warnings.
+
+**Next up:** Finish adding my 3 real customer interviews to `CUSTOMER_CONVERSATIONS.md`, attach the 3 screenshots and demo video link to `README.md`, and run the final pre-submission audit before the Dec 22 deadline.

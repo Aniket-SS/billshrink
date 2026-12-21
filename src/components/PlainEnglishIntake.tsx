@@ -4,7 +4,7 @@ import { useState } from "react";
 import { MAX_INTAKE_CHARS, type ParsedIntakeLine } from "@/lib/intake/schema";
 
 const SAMPLE_PROMPT =
-  "We run a support bot on GPT-4-class models, about 40k chats a month with a long system prompt, plus a nightly job that tags 200k support tickets.";
+  "We run a customer-facing docs Q&A assistant on Claude Opus 5.5 handling 60k queries a month with a 3,000-token system prompt, plus an overnight pipeline on GPT-6.3 Astra that summarizes 150k call transcripts every month.";
 
 interface PlainEnglishIntakeProps {
   onExtracted: (extracted: ParsedIntakeLine[]) => void;

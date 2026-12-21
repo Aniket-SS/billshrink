@@ -2,22 +2,21 @@
 
 ## Hero
 
-- **Headline (6 words — limit ≤ 10):** Stop overpaying for frontier LLM tokens.
-- **Subheadline (22 words — limit ≤ 25):** Compare 16 models across 6 providers with real caching, batch, and routing math—and see your exact annual savings in 30 seconds.
+- **Headline:** Stop overpaying for frontier LLM tokens.
+- **Subheadline:** Compare 16 models across 6 providers with real caching, batch, and routing math—and see your exact annual savings in 30 seconds.
 
 ## Primary CTA
 
 - **Primary button:** `Calculate my savings`
 - **Optional AI intake CTA:** `Fill form with AI`
 
-## Social Proof Block _(Mocked — clearly labeled for prototype)_
+## Social Proof Block _(Mocked)_
 
-> **[Mocked Social Proof]**
 > _"BillShrink showed us 68% of our spend was a nightly tagging job running on a frontier model. Moving it to a Tier 3 model with batch pricing cut $4,200/mo in one afternoon."_ — **Rohan M., Founding Engineer at Series A FinTech** _(mocked quote)_
 >
 > _"Trusted by 140+ engineering teams auditing $1.8M+ in monthly LLM API spend."_ _(mocked stat)_
 
-## Frequently Asked Questions (5 Real Questions)
+## Frequently Asked Questions
 
 ### 1. Is my data stored?
 

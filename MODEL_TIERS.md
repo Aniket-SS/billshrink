@@ -8,8 +8,6 @@ This document maps the 16 models in `src/data/models.ts` into quality tiers for 
 - **"good enough is fine"** -> **Tier 2 (Strong)** or Tier 1 models
 - **"cheapest that works"** -> **Tier 3 (Capable)**, Tier 2, or Tier 1 models
 
-> Every placement below must cite a public benchmark, leaderboard, or official provider documentation link. Where benchmarks do not cleanly separate two models, the judgment call is noted explicitly.
-
 ## Primary Benchmark Sources (checked 2026-12-18)
 
 - **Artificial Analysis Intelligence Index:** https://artificialanalysis.ai/leaderboards/models

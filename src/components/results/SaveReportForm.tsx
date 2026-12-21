@@ -13,7 +13,7 @@ const SPEND_BAND_LABELS: Record<(typeof SPEND_BANDS)[number], string> = {
 };
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-zinc-700/80 bg-zinc-950/90 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 focus:outline-none";
+  "w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900/15 focus:outline-none dark:border-zinc-700/80 dark:bg-[#0c0c0e] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-400 dark:focus:ring-zinc-400/20";
 
 interface SaveReportFormProps {
   lines: WorkloadLine[];
@@ -97,12 +97,14 @@ export function SaveReportForm({ lines, report }: SaveReportFormProps) {
     return (
       <section
         id="save-report"
-        className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-6"
+        className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-5 dark:border-emerald-900/70 dark:bg-emerald-950/30"
       >
-        <h3 className="text-base font-semibold text-emerald-300">Report saved!</h3>
-        <p className="mt-1 text-sm text-zinc-200">
+        <h3 className="text-sm font-semibold text-emerald-900 dark:text-emerald-300">
+          Report saved
+        </h3>
+        <p className="mt-1 text-sm text-emerald-900/80 dark:text-zinc-300">
           {emailSent
-            ? "We emailed your link—and stripped your email and company name from the public page so you can share it safely."
+            ? "We emailed your link and stripped your email and company name from the public page so you can share it safely."
             : "Your public report link is ready (email and company name are stripped from the public page)."}
         </p>
 
@@ -112,18 +114,18 @@ export function SaveReportForm({ lines, report }: SaveReportFormProps) {
             readOnly
             value={savedUrl}
             aria-label="Shareable report URL"
-            className="min-w-[240px] flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-100"
+            className="min-w-[240px] flex-1 rounded-md border border-zinc-300 bg-white px-3 py-2 font-mono text-xs text-zinc-900 dark:border-zinc-700 dark:bg-[#0c0c0e] dark:text-zinc-100"
           />
           <button
             type="button"
             onClick={handleCopy}
-            className="rounded-lg bg-emerald-400 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-300"
+            className="rounded-md bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
           >
             {copied ? "Copied!" : "Copy link"}
           </button>
           <a
             href={savedUrl}
-            className="rounded-lg border border-emerald-500/40 bg-zinc-900 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-zinc-800"
+            className="rounded-md border border-zinc-300 bg-white px-3.5 py-2 text-xs font-medium text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
           >
             Open report
           </a>
@@ -135,10 +137,10 @@ export function SaveReportForm({ lines, report }: SaveReportFormProps) {
   return (
     <section
       id="save-report"
-      className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-6 shadow-lg shadow-black/20"
+      className="rounded-lg border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#141417]"
     >
-      <h3 className="text-base font-semibold text-white">{heading}</h3>
-      <p className="mt-1 text-xs text-zinc-400">
+      <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">{heading}</h3>
+      <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
         Your email and company name are never shown on the public shareable URL.
       </p>
 
@@ -157,7 +159,10 @@ export function SaveReportForm({ lines, report }: SaveReportFormProps) {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="lead-email" className="mb-1.5 block text-xs font-medium text-zinc-300">
+            <label
+              htmlFor="lead-email"
+              className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            >
               Email address *
             </label>
             <input
@@ -174,7 +179,7 @@ export function SaveReportForm({ lines, report }: SaveReportFormProps) {
           <div>
             <label
               htmlFor="lead-company"
-              className="mb-1.5 block text-xs font-medium text-zinc-300"
+              className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
             >
               Company name (optional)
             </label>
@@ -190,7 +195,10 @@ export function SaveReportForm({ lines, report }: SaveReportFormProps) {
           </div>
 
           <div>
-            <label htmlFor="lead-role" className="mb-1.5 block text-xs font-medium text-zinc-300">
+            <label
+              htmlFor="lead-role"
+              className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            >
               Your role (optional)
             </label>
             <input
@@ -205,7 +213,10 @@ export function SaveReportForm({ lines, report }: SaveReportFormProps) {
           </div>
 
           <div>
-            <label htmlFor="lead-spend" className="mb-1.5 block text-xs font-medium text-zinc-300">
+            <label
+              htmlFor="lead-spend"
+              className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            >
               Monthly LLM spend band (optional)
             </label>
             <select
@@ -229,7 +240,7 @@ export function SaveReportForm({ lines, report }: SaveReportFormProps) {
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
+            className="rounded-md border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200"
           >
             {error}
           </p>
@@ -238,7 +249,7 @@ export function SaveReportForm({ lines, report }: SaveReportFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-300 disabled:opacity-50"
+          className="rounded-md bg-emerald-700 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-800 disabled:opacity-50 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
         >
           {submitting ? "Saving report..." : buttonLabel}
         </button>

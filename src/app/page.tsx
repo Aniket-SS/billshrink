@@ -1,41 +1,31 @@
 import { OptimizerWorkspace } from "@/components/OptimizerWorkspace";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#070b10] bg-[radial-gradient(ellipse_80%_40%_at_50%_-10%,rgba(16,185,129,0.14),transparent)] text-zinc-100">
-      <header className="sticky top-0 z-20 border-b border-zinc-800/80 bg-[#070b10]/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)]"
-            />
-            <span className="text-lg font-bold tracking-tight text-white">
-              Bill<span className="text-emerald-400">Shrink</span>
-            </span>
-          </div>
-          <span className="rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-xs font-medium text-zinc-300">
-            16 models · 6 providers · No login
-          </span>
-        </div>
-      </header>
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
 
-      <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <section className="mb-10 max-w-2xl">
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-            Deterministic LLM Cost Optimizer
-          </p>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mb-8 max-w-2xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
             Stop overpaying for frontier LLM tokens.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-zinc-400">
-            Describe your LLM workloads to see which cheaper models match your quality bar—plus
-            exact prompt caching, batch, and routing savings.
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600 sm:text-[15px] dark:text-zinc-400">
+            Enter your monthly LLM workloads to compare cheaper models that match your quality bar,
+            along with deterministic savings from prompt caching, batch APIs, and routing.
           </p>
-        </section>
+        </div>
 
         <OptimizerWorkspace />
       </main>
+
+      <footer className="border-t border-zinc-200 py-5 dark:border-zinc-800/80">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-zinc-500 sm:px-6 dark:text-zinc-500">
+          <span>BillShrink · Pricing last verified Dec 2026</span>
+          <span>All cost calculations run deterministically from published provider rates.</span>
+        </div>
+      </footer>
     </div>
   );
 }

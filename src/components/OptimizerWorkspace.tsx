@@ -43,15 +43,17 @@ export function OptimizerWorkspace() {
       {inferredSummary.length > 0 && (
         <aside
           aria-live="polite"
-          className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-100"
+          className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-100"
         >
-          <p className="font-semibold text-emerald-300">
+          <p className="font-medium text-emerald-900 dark:text-emerald-300">
             Review extracted fields before calculating
           </p>
-          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-zinc-200">
+          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-emerald-900/80 dark:text-zinc-300">
             {inferredSummary.map((item) => (
               <li key={item.label}>
-                <strong className="text-white">{item.label}:</strong>{" "}
+                <strong className="font-semibold text-zinc-950 dark:text-zinc-100">
+                  {item.label}:
+                </strong>{" "}
                 {item.fields.length > 0
                   ? `inferred ${item.fields.join(", ")}`
                   : "all fields explicitly stated"}

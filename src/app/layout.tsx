@@ -12,17 +12,41 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
-  title: "BillShrink — Cut Your LLM API Bill Without Losing Quality",
+  metadataBase: new URL(appUrl),
+  title: "BillShrink — LLM API Cost Optimizer",
   description:
-    "Compare 16 models across 6 providers with real caching, batch, and routing math. No login required.",
+    "Deterministic LLM API cost calculator across 16 models and 6 providers. Estimate exact savings from model tiering, prompt caching, batching, and routing.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem("billshrink-theme");
+    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var isDark = saved ? saved === "dark" : prefersDark;
+    document.documentElement.classList.toggle("dark", isDark);
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-[#fafafa] text-zinc-900 antialiased dark:bg-[#0c0c0e] dark:text-zinc-100`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

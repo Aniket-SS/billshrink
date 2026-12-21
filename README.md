@@ -2,19 +2,23 @@
 
 BillShrink is a deterministic LLM API cost optimizer that shows engineering teams how much they can cut from their monthly AI bill across 16 models and 6 providers. Users can describe their stack in plain English (pre-filling an editable form via a schema-validated LLM intake) or enter workloads manually, then get exact, non-overlapping savings from model tiering, prompt caching, batch pricing, difficulty routing, and committed capacity. Reports can be saved to Postgres, emailed via Resend, and shared via a PII-stripped public `/r/[id]` link with a dynamic Open Graph preview card.
 
-- **Live App:** `[YOUR_PRODUCTION_VERCEL_URL]`
-- **Demo Video (2–3 min):** `[YOUR_DEMO_VIDEO_URL]`
+- **Live App:** `https://billshrink-topaz.vercel.app/`
+- **Demo Video (2–3 min):** `https://youtu.be/9YuIIMep2MA`
 - **CI Status:** GitHub Actions (`.github/workflows/ci.yml`) — `format:check`, `lint`, `typecheck`, `test`, `build`
 
 ## Screenshots
 
-| Calculator (Light Mode)                    | Results Breakdown (Dark Mode)          |
-| ------------------------------------------ | -------------------------------------- |
-| [docs/screenshots/01-calculator-light.png] | [docs/screenshots/02-results-dark.png] |
+- Calculator
+`[docs/screenshots/01-calculator-light.png]`
 
-| Public Shareable Report (`/r/[id]`, PII Stripped) |
-| ------------------------------------------------- |
-| [docs/screenshots/03-public-report.png]           |
+- Results Breakdown
+`[docs/screenshots/02-results-dark.png]`
+
+- Public Shareable Report
+`[docs/screenshots/03-public-report.png]`
+
+- Per-Line Breakdown
+`[docs/screenshots/04-workload-line.png]`
 
 ## Quick Start (Local Development)
 
